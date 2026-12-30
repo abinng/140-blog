@@ -1,0 +1,35 @@
+# Local references (kept outside the course repository)
+/daybook-vault/
+/documents/
+/README.course.md
+/过程材料/
+/最终提交/
+/任务清单模板.xlsx
+~$*.xlsx
+
+# Credentials and developer settings
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+application-local.properties
+CMakeUserPresets.json
+.idea/
+.vs/
+*.iml
+
+# Generated output
+node_modules/
+dist/
+target/
+build/
+cmake-build-*/
+*.log
+/uploads/
+/.local/
+*.pid
+*.class
+*.user
+*.pdb
+*.tsbuildinfo

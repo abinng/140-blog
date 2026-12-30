@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dev.blog140.mapper.NoteMapper">
+    <sql id="COLUMNS">
+        SELECT p.id, p.slug, p.title, p.summary, c.name AS category, p.pinned, p.entry_date,
+    </sql>
+
+    <sql id="PUBLIC">
+        FROM blog_post p LEFT JOIN blog_category c ON p.category_id=c.id
+        WHERE p.kind='NOTE' AND p.state='PUBLISHED'
+    </sql>
+
+    <sql id="FILTERS">
+        <if test="f.q != null">
+            AND (LOCATE(#{f.q}, p.title) > 0 OR LOCATE(#{f.q}, p.body_md) > 0)
+        </if>
+        <if test="f.tag != null">
+            AND EXISTS (SELECT 1 FROM blog_post_tag pt JOIN blog_tag t ON t.id=pt.tag_id
+                        WHERE pt.post_id=p.id AND t.name=#{f.tag})
+        </if>
+        <if test="f.category != null">AND c.name=#{f.category}</if>
+        <if test="f.start != null">AND p.entry_date >= #{f.start} AND p.entry_date &lt; #{f.end}</if>
+    </sql>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) <include refid="PUBLIC"/> <include refid="FILTERS"/>
+    </select>
+
+    <select id="list" resultType="dev.blog140.entity.NoteRow">
+        <include refid="COLUMNS"/> NULL AS body_md
+        <include refid="PUBLIC"/> <include refid="FILTERS"/>
+        ORDER BY p.pinned DESC, p.entry_date DESC, p.id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="find" resultType="dev.blog140.entity.NoteRow">
+        <include refid="COLUMNS"/> p.body_md
+        <include refid="PUBLIC"/> AND p.slug=#{slug}
+    </select>
+
+    <select id="images" resultType="long">
+        SELECT id FROM blog_attachment WHERE post_id=#{id}
+    </select>
+
+    <select id="tags" resultType="dev.blog140.entity.TagRow">
+        SELECT pt.post_id, t.name FROM blog_post_tag pt JOIN blog_tag t ON t.id=pt.tag_id
+        WHERE pt.post_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+        ORDER BY t.name
+    </select>
+
+    <select id="graphNotes" resultType="dev.blog140.entity.GraphRow">
+        SELECT id, slug, title, body_md FROM blog_post
+        WHERE kind='NOTE' AND state='PUBLISHED' ORDER BY id
+    </select>
+</mapper>

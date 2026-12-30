@@ -1,0 +1,20 @@
+/* Keep the Daybook bundles unchanged. These rules cover Vue hosts and dynamic states. */
+#app,.home-shell { display: contents }
+[data-github-account][hidden] { display:none !important }
+.status,.filter-row,.blog-pager,.incoming,.blog-comments { color:var(--color-muted); margin: 1.8rem 0; line-height:1.8 }
+.status button,.filter-row a,.blog-pager a,.incoming a,.blog-admin a { color:var(--color-accent); cursor:pointer }
+.filter-row,.blog-pager { display:flex; gap:1.25rem; flex-wrap:wrap; align-items:center }
+.incoming h2 { font-size:1rem; margin:0 0 .5rem }
+.incoming a { display:block; width:fit-content }
+.note-title,.notes-item-title,.notes-item-summary,.note-summary,.filter-row { overflow-wrap:anywhere }
+#blog-search .notes-item-title { font-size:1.05rem }
+#blog-search .site-search-excerpt { font-size:.92rem; color:var(--color-muted); line-height:1.6 }
+#blog-search .site-search-heading { font-size:1rem; margin:1rem 0 }
+.note .markdown pre { overflow:auto; padding:1rem; background:var(--color-code-bg) }
+.note .markdown .highlight { position:relative }
+.markdown img { max-width:100%; height:auto }
+.note .markdown .code-copy-button { position:absolute; right:8px; top:8px; cursor:pointer }
+.graph-page .status { text-align:center; padding:5rem 1rem }
+.memos-feed .memos-empty { padding:1.75rem; text-align:center }
+.notes-item-meta a.reading-time,.article-stagger-meta a { color:var(--color-muted); font:inherit; text-decoration:none }
+.notes-item-meta a:hover,.article-stagger-meta a:hover { color:var(--color-accent) }

@@ -1,0 +1,33 @@
+{
+  "name": "140-blog",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:pages": "vue-tsc --noEmit && vite build --mode pages-demo",
+    "snapshot": "node export-pages.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@giscus/vue": "^3.1.1",
+    "axios": "^1.13.5",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.4",
+    "md-editor-v3": "^7.2.0",
+    "vue": "^3.5.28",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vue-tsc": "^3.2.4"
+  }
+}
