@@ -4,6 +4,8 @@ Vue 3 个人博客，支持 Markdown、标签、归档、随记、全文搜索�
 
 ## 只读站点
 
+[在线阅读](https://140-blog.pages.dev/) · [示例笔记](https://140-blog.pages.dev/notes/links) · [关系图谱](https://140-blog.pages.dev/graph)
+
 使用 Node.js 24，在仓库根目录执行以下命令。
 
 ```sh
@@ -15,11 +17,11 @@ npx vite preview
 
 静态构建从 pages/demo-content.json 读取 5 篇示例笔记、2 条随记和图谱。搜索在浏览器执行。访客无须连接 Java、C++ 或 MySQL，构建中移除了写作路由。评论可选用 giscus，在 blog-frontend/.env.local 中配置根目录 .env.example 所列的四个 VITE_GISCUS_* 公开参数。请勿将 OAuth 密钥写入前端。
 
-Cloudflare Pages 只需上传 blog-frontend/dist 目录。采用 Direct Upload 时，在 blog-frontend 内执行以下命令。首次使用自己的项目名创建 Pages 项目，后续更新只需构建和上传。
+Cloudflare Pages 只需上传 blog-frontend/dist 目录。采用 Direct Upload 时，在 blog-frontend 内执行以下命令。登录后手动打开终端给出的授权链接。首次使用自己的项目名创建 Pages 项目，创建时的 --force 用于跳过 Wrangler 4.177 的 Workers 自动转换。已有项目直接构建和上传，本站的项目名为 140-blog。
 
 ```sh
-npx wrangler@4 login --scopes account:read user:read pages:write
-npx wrangler@4 pages project create YOUR_PROJECT --production-branch main
+npx wrangler@4 login --browser=false --scopes account:read user:read pages:write
+npx wrangler@4 pages project create YOUR_PROJECT --production-branch main --force
 npx wrangler@4 pages deploy dist --project-name YOUR_PROJECT --branch main
 ```
 
